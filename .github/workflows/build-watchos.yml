@@ -9,7 +9,7 @@ on:
 jobs:
   test-and-build:
     name: Test Core & Build watchOS App
-    runs-on: macos-15
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
