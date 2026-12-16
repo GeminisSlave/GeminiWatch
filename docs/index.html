@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="disabled-adaptations" content="watch" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gemini" />
+  <title>GeminiWatch</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="top-bar">
+      <button id="btn-left" class="icon-btn" type="button" aria-label="Natrag"></button>
+      <div class="title-wrap">
+        <img id="brand-icon" src="icon-180.png" alt="" class="brand-icon" />
+        <h1 id="nav-title" class="nav-title">Gemini</h1>
+      </div>
+      <button id="btn-right" class="icon-btn" type="button" aria-label="Postavke"></button>
+    </header>
+
+    <main id="view-root" class="view-root"></main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
