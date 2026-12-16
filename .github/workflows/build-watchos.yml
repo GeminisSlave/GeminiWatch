@@ -1,0 +1,61 @@
+name: Build GeminiWatch (watchOS)
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    name: Test Core & Build watchOS App
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode, Swift & SDK versions
+        run: |
+          xcodebuild -version
+          swift --version
+          xcodebuild -showsdks
+
+      - name: Run GeminiWatchCore unit tests
+        run: swift test --package-path Packages/GeminiWatchCore --parallel
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for watchOS Simulator (Debug)
+        run: |
+          xcodebuild \
+            -project GeminiWatch.xcodeproj \
+            -scheme GeminiWatch \
+            -destination "generic/platform=watchOS Simulator" \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Build for watchOS Device (Unsigned Release)
+        run: |
+          xcodebuild \
+            -project GeminiWatch.xcodeproj \
+            -scheme GeminiWatch \
+            -destination "generic/platform=watchOS" \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath build \
+            build
+
+      - name: Upload built Watch App & Xcode project
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeminiWatch-watchOS-unsigned
+          path: |
+            GeminiWatch.xcodeproj
+            build/Build/Products/Release-watchos/GeminiWatch.app
+          retention-days: 14

@@ -1,0 +1,26 @@
+# Xcode & SwiftPM
+.build/
+.swiftpm/
+build/
+DerivedData/
+*.xcodeproj
+!*.xcodeproj/project.pbxproj
+*.xcworkspace
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS & Windows
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets (never commit API keys)
+.env
+.env.*
+*.p12
+*.mobileprovision
